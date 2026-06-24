@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const pageNo = searchParams.get('pageNo') || '1';
@@ -17,8 +19,7 @@ export async function GET(request: Request) {
       headers: {
         'Accept': 'application/json',
       },
-      // Next.js caching strategy
-      next: { revalidate: 3600 } // Cache for 1 hour
+      cache: 'no-store'
     });
     
     if (!response.ok) {
